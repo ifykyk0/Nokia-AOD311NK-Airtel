@@ -1,0 +1,7 @@
+* text=auto
+*.sh   text eol=lf
+*.py   text eol=lf
+*.exe  binary
+*.pyd  binary
+*.dll  binary
+*.png  binary
