@@ -56,8 +56,6 @@ aod311_telnet.exe --ip 192.168.0.1 --user admin --password ""
 ## After installation
 
 - **Telnet:** `telnet <ip> 2323`
-- **Rollback port 23** (on the device, via telnet):  
-  `cp /configs/r7p.sh.pre2323 /configs/r7p.sh`
 
 ---
 
