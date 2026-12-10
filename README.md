@@ -175,6 +175,24 @@ Port **2323** is a **root shell with no login** for anyone on the LAN. Use only 
 
 ---
 
+## Mirror / recovery notes
+
+This repository mirrors **abhigyan17/Nokia-AOD311NK-Airtel** (all history, tags
+and releases) and adds:
+
+- [`binaries/`](binaries/) - v1 and the early build as real files, with hashes
+- `aod311_unlock_version2.exe` - the upstream LFS pointer materialized as a
+  real executable
+- [`source/`](source/) - recovered device scripts (v1 + v2), CLI text and
+  payload file lists, extracted from the Nuitka onefile binaries
+- [`tools/extract_nuitka_onefile.py`](tools/extract_nuitka_onefile.py) -
+  extractor for the onefile payload
+
+The upstream project does not publish Python source, and no firmware image
+was ever part of it. See [`source/README.md`](source/README.md) for details.
+
+---
+
 ## Contact
 
 - Discord: https://discord.gg/UZhM4gHM

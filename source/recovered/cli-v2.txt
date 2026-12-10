@@ -1,0 +1,55 @@
+# CLI text recovered from aod311nk_telnet_persist.dll
+# (aod311_unlock_version2.exe -> Nuitka onefile payload, build v2.0.0)
+
+description:
+  Enable and persist a root telnetd on port 2323 for a Nokia FastMile 5G
+  Outdoor CPE (AOD311NK), and remove the stock telnet on port 23.
+
+arguments (v2 additions marked *):
+  --ip            device IP (else prompted)
+  --user          web UI username (else prompted)
+  --password      web UI password (else prompted)
+  --port          telnet port (default 2323)
+  --keep-port-23  leave the stock port-23 telnet alone
+  --operator-id   operator profile to force, so the WebUI comes up in the
+                  Nokia variant (default FWAG; 'none' to skip)
+  --no-operator   do not touch the operator profile
+  --keep-tr069 *  leave the operator's ACS (TR-069 / TR-369) enabled
+  --reboot-test   reboot the device and prove the telnetd comes back
+  --no-open       assume the telnet port is already open; skip bootstrap
+  --status *      report the state of the device and exit, change nothing
+
+runtime messages:
+  [telnet-persist] cannot reach https://...
+  assuming port <port> is already open
+  port <port> is not open yet - bootstrapping it over the web UI
+  [telnet-persist] could not open port <port>
+  <port> is not open on <ip> - nothing to check
+  Done. Telnet is persistent on <port>.
+  Connect with:  telnet <ip> <port>
+  Port 23 is no longer listening and will not return after a reboot.
+  Operator profile is forced to <id>, so the WebUI comes up in the Nokia variant.
+    hard-refresh the browser (Ctrl+F5) - the CSS/SVG are cached.
+  TR-069 / TR-369 are disabled; the operator's ACS is cut off.
+  Rollback for port 23:  cp /configs/r7p.sh.pre2323 /configs/r7p.sh
+
+idempotent install messages:
+  telnet launcher: already installed and up to date - skipping
+  delivering the persistent launcher ...
+    launcher installed and verified (md5 <hash>)
+    WARNING: launcher md5 mismatch - NOT installed
+  operator hook: already installed and up to date - skipping
+  installing the operator hook (OperatorID <id>) ...
+    operator hook installed and verified
+    WARNING: operator hook md5 mismatch - NOT installed
+  boot hooks: already registered in aic_conf.json - skipping
+  registering the boot hooks in aic_conf.json ...
+
+--status output (STATE_* keys):
+  STATE_TELNETD, STATE_LISTEN, STATE_LISTEN_23
+  STATE_LAUNCHER_MD5, STATE_HOOK_MD5
+  STATE_AIC_LAUNCHER, STATE_AIC_HOOK
+  STATE_OPERATOR_ID, STATE_BRANDING_MISSING
+  STATE_CWMP, STATE_TR369, STATE_ACS_URL, STATE_ACS_PORTS
+  STATE_PORT23_RULES, STATE_2323_RULES, STATE_PORT23_LINES
+  STATE_HOOK_RUNNING
