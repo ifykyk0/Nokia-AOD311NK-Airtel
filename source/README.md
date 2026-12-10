@@ -1,12 +1,11 @@
 # Source / payload recovery notes
 
-The upstream repository (**abhigyan17/Nokia-AOD311NK-Airtel**) does **not**
-publish any Python source code. It ships:
+The original project does **not** publish any Python source code. It ships:
 
 ```
 README.md
 docs/nokia-web-ui.png
-aod311_unlock_version2.exe        (Git LFS pointer, v2.0.0)
+aod311_unlock_version2.exe        (v2.0.0)
 ```
 
 plus two GitHub Releases and older binaries that only exist in git history
@@ -29,9 +28,10 @@ stored as plain text inside the compiled module.
 | v1.0.0 | `aod311_unlock_version1.exe` | 17,201,664 | `c78022cc...c034` | 31 files / 74,619,919 B |
 | v2.0.0 | `aod311_unlock_version2.exe` | 17,232,384 | `5f131eeb...a4a7a` | 31 files / 74,816,015 B |
 
-The upstream v2 binary is stored in Git LFS. Its pointer was materialized
-here (real binary committed) so the file works without `git-lfs`; the bytes
-match the LFS object ID `5f131eeb91a7c07ee1fdbab6c7b7520e526821c09ebf8486ef7d228824aa4a7a`.
+The v2 binary was originally published through Git LFS. Its pointer was
+materialized here (real binary committed) so the file works without
+`git-lfs`; the bytes match the LFS object ID
+`5f131eeb91a7c07ee1fdbab6c7b7520e526821c09ebf8486ef7d228824aa4a7a`.
 
 Bundled libs (both builds): `python312.dll`, `requests`/`urllib3`/`certifi`,
 `cryptography` (Rust bindings), `bcrypt`, `zstandard`, `wmi`.
