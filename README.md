@@ -56,3 +56,12 @@ aod311_telnet.exe --ip 192.168.0.1 --user admin --password "your_password"
 ## Security
 
 Port **2323** provides a **root shell with no login** to anyone who can reach it on the LAN. Use only on networks you control, and disable persistence when you are finished.
+
+---
+
+## Contact
+
+- Discord: https://discord.gg/UZhM4gHM
+- LinkedIn: https://www.linkedin.com/in/abhisheksharma1992/
+- X (Twitter): https://x.com/hacksmith_abhi
+- YouTube: https://www.youtube.com/@its-htz
