@@ -195,7 +195,4 @@ was ever part of it. See [`source/README.md`](source/README.md) for details.
 
 ## Contact
 
-- Discord: https://discord.gg/UZhM4gHM
-- LinkedIn: https://www.linkedin.com/in/abhisheksharma1992/
-- X (Twitter): https://x.com/hacksmith_abhi
-- YouTube: https://www.youtube.com/@its-htz
+- Discord: https://discord.gg/ab9m5hxWw
