@@ -13,12 +13,14 @@ Your PC must reach the device web UI (usually `https://192.168.0.1` on the LAN).
 
 ## Downloads (releases)
 
-Versioned builds are under [**Releases**](https://github.com/abhigyan17/Nokia-AOD311NK-Airtel/releases). **Use the latest release.**
+Versioned builds are under [**Releases**](https://github.com/abhigyan17/Nokia-AOD311NK-Airtel/releases). **Use the latest (v2.0.0).**
 
 | Version | File | Notes |
 |---------|------|--------|
-| **v2.0.0** (latest) | `aod311_unlock_version2.exe` | Status check, idempotent install, TR-069 off, telnet + Nokia UI + port 23 |
-| **v1.0.0** | `aod311_unlock_version1.exe` | Earlier build: telnet 2323 + Nokia UI + port 23 removal |
+| **v2.0.0** (latest) | [`aod311_unlock_version2.exe`](https://github.com/abhigyan17/Nokia-AOD311NK-Airtel/blob/main/aod311_unlock_version2.exe) | Status check, idempotent install, TR-069 off, telnet + Nokia UI + port 23 |
+| **v1.0.0** | [`aod311_unlock_version1.exe`](https://github.com/abhigyan17/Nokia-AOD311NK-Airtel/releases/download/v1.0.0/aod311_unlock_version1.exe) | Earlier build: telnet 2323 + Nokia UI + port 23 removal |
+
+**Download v2:** open the v2.0.0 [release notes](https://github.com/abhigyan17/Nokia-AOD311NK-Airtel/releases/tag/v2.0.0), or download **`aod311_unlock_version2.exe`** from the [repository root](https://github.com/abhigyan17/Nokia-AOD311NK-Airtel/blob/main/aod311_unlock_version2.exe) (Git LFS — use the **Download** button on GitHub).
 
 ---
 
