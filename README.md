@@ -34,12 +34,6 @@ telnet 192.168.0.1 2323
 aod311_telnet.exe --ip 192.168.0.1 --user admin --password "your_password"
 ```
 
-Use the serial as password (empty string):
-
-```text
-aod311_telnet.exe --ip 192.168.0.1 --user admin --password ""
-```
-
 | Option | Description |
 |--------|-------------|
 | `--ip IP` | Device IP (prompted if omitted) |
