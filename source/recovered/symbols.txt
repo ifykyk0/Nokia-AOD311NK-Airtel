@@ -1,0 +1,51 @@
+# Module structure recovered from the compiled DLL's constant metadata.
+# Original file: aod311nk_telnet_persist.py (packaged as
+# aod311nk_telnet_persist.dll by Nuitka onefile).
+
+helpers:
+  b64_encode(data)
+  esc(s)
+  check_line_lengths(script)
+  base64url_escape(out)
+  sha256_b64(...)
+  sha256url(...)
+  auto_detect_serial(base_url, timeout)   # GET /prelogin_status_web_app.cgi
+
+script builders (the device payload):
+  apn_value(command, value)               # joiner for the APN bootstrap command
+  bootstrap_commands(port)                # iptables + telnetd one-liners
+  build_telnetd_script(port)              # -> /configs/telnet_persist.sh
+  build_aic_patch_script(entries)         # jq patch for aic_conf.json
+  build_operator_hook_script(operator_id) # -> /configs/nokia_operator.sh
+  build_port23_removal_script()           # r7p.sh patch, port-23 removal
+  build_verify_script(port)               # post-install state report
+
+classes:
+  Telnet:
+    __init__(host, port, timeout)
+    create_connection(timeout)
+    _strip_iac(data)
+    _read(end, timeout)
+    send(text)
+    run(cmd)
+    write_file(path, content)
+    close()
+
+  Device:
+    __init__(host, port, timeout)
+    log(...)
+    _login(...)
+    _call(...)
+    _get_apn(...)
+    _set_apn(...)
+    run_apn(...)
+
+flow:
+  port_open(host, port, timeout)
+  bootstrap_telnet(host, port, ...)
+  deliver(host, port, ...)
+  stage_and_install(host, port, ...)
+  install(...)
+  check_after_reboot(host, port, ...)
+  prompt(defaults, args)
+  main()

@@ -1,0 +1,23 @@
+# Device-side commands recovered from the compiled DLL.
+# These are the ones the Python code runs over telnet / the shell.
+
+bootstrap over the web UI (before telnet exists):
+  iptables -I INPUT -p tcp --dport <port> -j ACCEPT
+  setsid /bin/busybox telnetd -p <port> -l /bin/sh &
+
+paths:
+  /configs/telnet_persist.sh          launcher + watchdog (755)
+  /configs/nokia_operator.sh          re-applies operator profile every boot
+  /configs/aic_conf.json              AIC DetectorList (boot hooks)
+  /configs/aic_conf.json.bak          backup taken before patching
+  /configs/r7p.sh                     stock boot daemon / port-23 telnetd
+  /configs/r7p.sh.pre2323             backup taken before port-23 removal
+
+post-install verification:
+  ps aux | grep -a 'telnet[d]'
+  netstat -ltn | grep -E ':23 |:23$|:<port> '
+  iptables -S INPUT | grep -E 'dport (23|<port>) '
+  grep -n 'dport 23' /configs/r7p.sh
+  ls -la /configs/telnet_persist.sh
+  /usr/bin/ri_host get OperatorID
+  ls -la /configs/colors.css /configs/logo_login.svg /configs/logo_side.svg

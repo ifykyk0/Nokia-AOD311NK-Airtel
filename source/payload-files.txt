@@ -1,0 +1,33 @@
+Payload of aod311_unlock_version1.exe (Nuitka onefile, 31 files, 74,619,919 bytes uncompressed)
+==============================================================================
+     71448  _asyncio.pyd
+     85272  _bz2.pyd
+    181248  _cffi_backend.pyd
+    125208  _ctypes.pyd
+    257304  _decimal.pyd
+     66328  _hashlib.pyd
+    160024  _lzma.pyd
+     35608  _multiprocessing.pyd
+     56088  _overlapped.pyd
+     32536  _queue.pyd
+     83736  _socket.pyd
+    178456  _ssl.pyd
+     37656  _wmi.pyd
+  46757376  aod311nk_telnet_persist.dll
+    305152  bcrypt\_bcrypt.pyd
+    297255  certifi\cacert.pem
+     10752  charset_normalizer\md.pyd
+    125440  charset_normalizer\md__mypyc.pyd
+   9907712  cryptography\hazmat\bindings\_rust.pyd
+   5232408  libcrypto-3.dll
+     39696  libffi-8.dll
+    792856  libssl-3.dll
+    202008  pyexpat.pyd
+     68376  python3.dll
+   6927640  python312.dll
+     31000  select.pyd
+   1138456  unicodedata.pyd
+    119192  vcruntime140.dll
+     49528  vcruntime140_1.dll
+    699392  zstandard\_cffi.pyd
+    544768  zstandard\backend_c.pyd

@@ -1,0 +1,50 @@
+# CLI text recovered from aod311nk_telnet_persist.dll
+# (aod311_unlock_version1.exe -> Nuitka onefile payload, build v1.0.0)
+
+description:
+  Enable and persist a root telnetd on port 2323 for a Nokia FastMile 5G
+  Outdoor CPE (AOD311NK), and remove the stock telnet on port 23.
+
+arguments:
+  --ip            device IP (else prompted)
+  --user          web UI username (else prompted)
+  --password      web UI password (else prompted)
+  --port          telnet port (default 2323)
+  --keep-port-23  leave the stock port-23 telnet alone
+  --operator-id   operator profile to force, so the WebUI comes up in the
+                  Nokia variant (default FWAG; 'none' to skip)
+  --no-operator   do not touch the operator profile
+  --reboot-test   reboot the device and prove the telnetd comes back
+  --no-open       assume the telnet port is already open; skip bootstrap
+
+prompts:
+  Device IP [192.168.0.1]:
+  Username [admin]:
+  Password for <host> (blank = use device serial number):
+
+runtime messages:
+  [telnet-persist] cannot reach https://...
+  assuming port <port> is already open
+  port <port> is not open yet - bootstrapping it over the web UI
+  [telnet-persist] could not open port <port>
+  --keep-port-23 given: leaving the stock port-23 telnet alone
+  starting telnetd on port <port>
+  waiting for the telnetd to come back on its own ...
+  port <port> is back after ~<n>s
+  TIMEOUT: port <port> did not come back
+  <port> (could not open a session to check the post-reboot state)
+  installing the operator hook (OperatorID <id>)
+  applying the operator profile now (OperatorID <id>)
+  Done. Telnet is persistent on <port>.
+  Connect with:  telnet <ip> <port>
+  Port 23 is no longer listening and will not return after a reboot.
+  Operator profile is forced to <id>, so the WebUI comes up in the Nokia variant.
+    hard-refresh the browser (Ctrl+F5) - the CSS/SVG are cached.
+  Rollback for port 23:  cp /configs/r7p.sh.pre2323 /configs/r7p.sh
+
+post-reboot check:
+  ps aux | grep -a 'telnet[d]' | head -2
+  /usr/bin/ri_host get OperatorID 2>&1
+  ls /configs/colors.css /configs/logo_login.svg /configs/logo_side.svg 2>&1 | grep -c 'No such file'
+  jq -r --arg e '/bin/sh /configs/nokia_operator.sh' '[.[].Default.AICConfig.DetectorList[]?] | map(select(. == $e)) | length' /configs/aic_conf.json
+  iptables -S INPUT | grep -cE 'dport 23 '

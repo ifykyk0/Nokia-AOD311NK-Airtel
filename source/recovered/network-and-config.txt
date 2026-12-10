@@ -1,0 +1,32 @@
+# Web endpoints, JSON keys and constants recovered from the DLL.
+# The device is driven over its web UI (CGI) before telnet is available.
+
+HTTP (device web UI, https):
+  /prelogin_status_web_app.cgi       -> JSON, includes SerialNumber
+  /login_web_app.cgi
+  /login_web_app.cgi?nonce
+  /login_web_app.cgi?salt
+  /service_function_web_app.cgi
+
+JSON keys:
+  SerialNumber
+  serialNumber
+  APNList
+  apn_name
+  OperatorID
+  ModifyAPN
+  DeviceInfo
+
+Nokia branding files (removed/absent when the Nokia profile is active):
+  /configs/colors.css
+  /configs/logo_login.svg
+  /configs/logo_side.svg
+
+APN helpers (present in this build):
+  apn_value
+  APN_MAX
+  bootstrap command does not fit the APN limit: <n>
+  APN value is <n> chars, over the <n>-char limit: <value>
+
+Crypto / encoding helpers:
+  sha256_b64, sha256url, base64url_escape, b64_encode, esc
