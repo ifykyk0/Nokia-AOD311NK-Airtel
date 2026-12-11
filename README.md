@@ -175,6 +175,15 @@ Port **2323** is a **root shell with no login** for anyone on the LAN. Use only 
 
 ---
 
+## Credits
+
+**Main contributor:** **Sanchit Sood** — major contribution to this project.
+
+- Discord: **boss baby** (`bossbaby0107`)
+- GitHub: [@Soodsanchit1](https://github.com/Soodsanchit1)
+
+---
+
 ## Mirror / recovery notes
 
 This repository is based on the original Nokia AOD311NK unlock project (all
